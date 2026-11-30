@@ -16,8 +16,8 @@ dopo pochi secondi compare il menu. Sotto ci sono:
 
 ## Installazione rapida
 
-Scarica `PSXPi-rpi4-sdcard.zip` dalla pagina [Releases](https://github.com/ivan0174-hue/psx-bare-metal/releases)
-(oppure compila da te, vedi sotto). I BIOS e i giochi non sono inclusi.
+Scarica `PSXPi-rpi4-sdcard.zip` dalla pagina [Releases](https://github.com/ivan0174-hue/psx-bare-metal/releases),
+se è stato pubblicato, oppure compila da te (vedi sotto). I BIOS e i giochi non sono inclusi.
 
 1. Copia **tutto il contenuto** della cartella `sdcard/` nella radice della microSD.
 2. Metti i giochi in `psx/games/` (anche in sottocartelle) e, se li hai, i BIOS in `psx/bios/`.
