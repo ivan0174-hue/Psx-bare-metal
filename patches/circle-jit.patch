@@ -1,0 +1,41 @@
+diff --git a/circle.ld b/circle.ld
+index 717486c8..650692b1 100644
+--- a/circle.ld
++++ b/circle.ld
+@@ -81,5 +81,15 @@ SECTIONS
+ 		__tbss_end = .;
+ 	}
+ 
++	/* psxpi: executable+writable area for the PSX dynarec (see translationtable64.cpp) */
++	.jit (NOLOAD) : ALIGN(65536) {
++		__jit_start = .;
++
++		*(.jit*)
++
++		. = ALIGN(65536);
++		__jit_end = .;
++	}
++
+ 	_end = .;
+ }
+diff --git a/lib/translationtable64.cpp b/lib/translationtable64.cpp
+index adc99bb2..fa6502d9 100644
+--- a/lib/translationtable64.cpp
++++ b/lib/translationtable64.cpp
+@@ -130,7 +130,15 @@ TARMV8MMU_LEVEL3_DESCRIPTOR *CTranslationTable::CreateLevel3Table (uintptr nBase
+ 		pDesc->Ignored	     = 0;
+ 
+ 		extern u8 _etext;
+-		if (nBaseAddress >= (u64) &_etext)
++		extern u8 __jit_start __attribute__ ((weak));
++		extern u8 __jit_end __attribute__ ((weak));
++		if (   &__jit_start != 0
++		    && nBaseAddress >= (u64) &__jit_start
++		    && nBaseAddress <  (u64) &__jit_end)
++		{
++			// psxpi: executable+writable region for the PSX dynarec
++		}
++		else if (nBaseAddress >= (u64) &_etext)
+ 		{
+ 			pDesc->PXN = 1;
+ 

@@ -1,0 +1,6 @@
+Metti qui i file BIOS della PlayStation (estratti dalla TUA console), ad esempio:
+  scph1001.bin  (USA)    scph5501.bin (USA)
+  scph5502.bin  (Europa) scph7502.bin (Europa)
+  scph5500.bin  (Giappone)
+Poi scegli il BIOS dal menu (voce "BIOS"). Con "Automatico" viene scelto quello
+adatto alla regione del gioco; con "HLE" si usa il BIOS integrato dell'emulatore.

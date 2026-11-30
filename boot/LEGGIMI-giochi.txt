@@ -1,0 +1,4 @@
+Metti qui i tuoi giochi (copie di dischi che possiedi). Formati supportati:
+  .cue + .bin   .chd   .pbp   .iso/.img   .m3u (giochi multi-disco)   .exe
+Puoi organizzarli in sottocartelle. Per i giochi multi-disco crea un file .m3u
+con l'elenco dei .cue (uno per riga) e avvia il .m3u: il disco si cambia dal menu.

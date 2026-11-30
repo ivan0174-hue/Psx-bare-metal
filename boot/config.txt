@@ -1,0 +1,18 @@
+# PSXPi - Raspberry Pi 4 / 400 / CM4 (64 bit, bare metal)
+arm_64bit=1
+kernel=kernel8-rpi4.img
+armstub=armstub8-rpi4.bin
+kernel_address=0x80000
+max_framebuffers=2
+initial_turbo=0
+
+# Video: HDMI sempre attivo (anche se la TV si accende dopo il Pi)
+hdmi_force_hotplug=1
+disable_overscan=1
+# hdmi_drive=2 abilita l'audio HDMI anche su alcuni monitor DVI/HDMI "pigri"
+hdmi_drive=2
+
+# Frequenza massima (1.8 GHz sui Pi 4 recenti). Overclock facoltativo:
+arm_boost=1
+#over_voltage=6
+#arm_freq=2000

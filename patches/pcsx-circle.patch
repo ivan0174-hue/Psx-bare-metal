@@ -1,0 +1,52 @@
+diff --git a/Makefile.libretro b/Makefile.libretro
+index e870dd5..3eeb414 100644
+--- a/Makefile.libretro
++++ b/Makefile.libretro
+@@ -604,6 +604,28 @@ else ifeq ($(platform), miyoo)
+ 	BUILTIN_GPU = unai
+ 	DYNAREC = ari64
+ 
++# Raspberry Pi 4 bare metal (Circle + newlib)
++else ifeq ($(platform), circle)
++   TARGET := $(TARGET_NAME)_libretro_circle.a
++   ARCH := arm64
++   CFLAGS += $(CIRCLE_CFLAGS)
++   CFLAGS += -DNO_DYLIB -DNO_SOCKET -D__arm64__ -D__ARM_NEON__ -DCIRCLE_BAREMETAL
++   CFLAGS += -march=armv8-a+crc+simd -mtune=cortex-a72 -ftree-vectorize -fno-stack-protector
++   NO_POSIX_MEMALIGN := 1
++   NO_MMAP := 1
++   LIBPTHREAD :=
++   LIBDL :=
++   USE_RTHREADS = 0
++   USE_ASYNC_CDROM = 0
++   USE_ASYNC_GPU = 0
++   USE_ASYNC_SPU = 0
++   NDRC_THREAD = 0
++   STATIC_LINKING = 1
++   HAVE_PHYSICAL_CDROM = 0
++   USE_LIBRETRO_VFS = 0
++   BUILTIN_GPU = neon
++   DYNAREC = ari64
++
+ # Emscripten
+ else ifeq ($(platform), emscripten)
+    TARGET  := $(TARGET_NAME)_libretro_$(platform).bc
+diff --git a/libpcsxcore/new_dynarec/new_dynarec.c b/libpcsxcore/new_dynarec/new_dynarec.c
+index 7c8dfba..8bac34a 100644
+--- a/libpcsxcore/new_dynarec/new_dynarec.c
++++ b/libpcsxcore/new_dynarec/new_dynarec.c
+@@ -145,8 +145,14 @@ struct ndrc_mem
+ static struct ndrc_mem *ndrc;
+ #ifndef BASE_ADDR_DYNAMIC
+ // reserve .bss space with upto 64k page size in mind
++#ifdef CIRCLE_BAREMETAL
++// placed in an executable+writable region (see psxpi linker script / MMU patch)
++static char ndrc_bss[((sizeof(*ndrc) + 65535) & ~65535) + 65536]
++  __attribute__((section(".jit"), aligned(65536)));
++#else
+ static char ndrc_bss[((sizeof(*ndrc) + 65535) & ~65535) + 65536];
+ #endif
++#endif
+ #ifdef TC_WRITE_OFFSET
+ # ifdef __GLIBC__
+ # include <sys/types.h>

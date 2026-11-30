@@ -1,0 +1,13 @@
+# dipendenze scaricate da build.sh
+deps/
+# risultati della compilazione
+sdcard/
+*.o
+*.d
+*.elf
+*.img
+*.map
+*.lst
+# file da non pubblicare mai
+*.bin
+!boot/*.bin
